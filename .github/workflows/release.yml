@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish to VS Code Marketplace
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install webview dependencies
+        run: npm ci
+        working-directory: webview-ui
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Package VSIX
+        run: npx @vscode/vsce package --no-dependencies
+
+      - name: Get VSIX filename
+        id: vsix
+        run: echo "filename=$(ls *.vsix | head -1)" >> $GITHUB_OUTPUT
+
+      - name: Publish to Marketplace
+        run: npx @vscode/vsce publish --no-dependencies --pat "${{ secrets.VSCE_PAT }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.vsix.outputs.filename }}
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref, '-pre') || contains(github.ref, '-rc') }}

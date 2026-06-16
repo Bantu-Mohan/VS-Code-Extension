@@ -1,0 +1,33 @@
+# Exclude development files and source code
+.vscode/**
+.vscode-test/**
+out/**
+src/**
+test/**
+.gitignore
+.prettierrc
+.eslintrc.cjs
+tsconfig.json
+vitest.config.ts
+esbuild.config.mjs
+
+# We bundle everything via esbuild, so exclude raw node_modules
+node_modules/**
+
+# Exclude webview-ui source (only dist/ inside it is needed if we didn't copy it out, but we actually serve from webview-ui/dist)
+webview-ui/src/**
+webview-ui/node_modules/**
+webview-ui/public/**
+webview-ui/package.json
+webview-ui/package-lock.json
+webview-ui/tsconfig.json
+webview-ui/tsconfig.node.json
+webview-ui/vite.config.ts
+webview-ui/.eslintrc.cjs
+webview-ui/index.html
+
+# Exclude various test/debug artifacts
+*.vsix
+simple-login.html
+test-github-models.js
+test-output-workspace/**

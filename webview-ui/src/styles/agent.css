@@ -1,0 +1,187 @@
+.agent-task-view {
+  background-color: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-widget-border);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 10px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+}
+
+.agent-task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.agent-task-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.agent-task-status {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+.replan-badge {
+  font-size: 10px;
+  background-color: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.agent-plan-view h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plan-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plan-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.plan-step.completed {
+  opacity: 0.7;
+}
+
+.plan-step.running {
+  font-weight: bold;
+}
+
+.plan-step.failed {
+  color: var(--vscode-errorForeground);
+}
+
+.step-meta {
+  color: var(--vscode-descriptionForeground);
+  font-size: 11px;
+}
+
+.agent-tool-log {
+  margin-top: 12px;
+  padding: 8px;
+  background-color: var(--vscode-textCodeBlock-background);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-task-approvals h4 {
+  margin: 12px 0 4px 0;
+  font-size: 13px;
+}
+
+.approval-desc {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+  margin: 0 0 8px 0;
+}
+
+.approval-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.file-approval-card {
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  padding: 8px;
+  background-color: var(--vscode-editor-background);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.operation-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.op-create { background-color: var(--vscode-gitDecoration-addedResourceForeground); color: white; }
+.op-edit { background-color: var(--vscode-gitDecoration-modifiedResourceForeground); color: white; }
+.op-delete { background-color: var(--vscode-gitDecoration-deletedResourceForeground); color: white; }
+
+.file-name {
+  font-family: monospace;
+  font-size: 12px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-stats {
+  font-size: 11px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.lines-added { color: var(--vscode-gitDecoration-addedResourceForeground); }
+.lines-removed { color: var(--vscode-gitDecoration-deletedResourceForeground); }
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.card-actions button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  flex: 1;
+}
+
+.card-actions button.primary {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.card-actions button.primary:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.card-actions button.secondary {
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+.card-actions button.secondary:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.card-actions button.danger {
+  background-color: var(--vscode-errorForeground);
+  color: white;
+}
